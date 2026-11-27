@@ -27,14 +27,19 @@
     </Section>
   {/each}
 
-  <enhanced:img src="/static/images/me.jpeg" id="me" alt="Me" />
+  <enhanced:img
+    src="../lib/assets/me.jpeg?w=600;300"
+    sizes="300px"
+    id="me"
+    alt="Fredrik Storm"
+  />
 </main>
 
 <footer id="footer">
   <Footer />
 </footer>
 
-<style lang="scss" global>
+<style lang="scss">
   @use 'sass:color';
   @use '../lib/styles/theme';
 
