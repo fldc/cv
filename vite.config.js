@@ -6,9 +6,28 @@ import autoprefixer from 'autoprefixer';
 import { defineConfig } from 'vite';
 import svelteMd from 'vite-plugin-svelte-md';
 
+function svelteMdWithMap() {
+  const plugin = svelteMd();
+  const originalHandler = plugin.transform.handler;
+
+  return {
+    ...plugin,
+    transform: {
+      ...plugin.transform,
+      async handler(raw, id) {
+        const result = await originalHandler(raw, id);
+        if (typeof result === 'string') {
+          return { code: result, map: { mappings: '' } };
+        }
+        return result;
+      },
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
-    svelteMd(),
+    svelteMdWithMap(),
     enhancedImages(),
     sveltekit({
       extensions: ['.svelte', '.md'],
@@ -21,7 +40,7 @@ export default defineConfig({
       }),
       prerender: {
         crawl: true,
-        handleHttpError: ({ _path, _referrer, message }) => {
+        handleHttpError: ({ message }) => {
           throw new Error(message);
         },
       },

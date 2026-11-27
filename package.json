@@ -5,11 +5,12 @@
     "dev": "vite dev",
     "build": "vite build",
     "build-readme": "node scripts/build-readme.cjs",
+    "check-readme": "node scripts/build-readme.cjs --check",
     "preview": "vite preview",
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
-    "preversion": "npm run build-readme",
-    "postversion": "echo $(git push --tags)",
+    "preversion": "pnpm run build-readme",
+    "postversion": "git push --tags",
     "test": "node --test"
   },
   "dependencies": {
@@ -17,7 +18,6 @@
     "svelte": "^5.57.3"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
     "@eslint/markdown": "^8.0.3",
     "@sveltejs/adapter-static": "^4.0.1",

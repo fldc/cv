@@ -1,19 +1,35 @@
 const fs = require('fs');
 
 const markdownPath = './src/lib/content';
+const readmePath = './README.md';
 
-function getFiles(path) {
-  const fileList = fs.readdirSync(path);
+function buildReadme(dir) {
+  const fileList = fs.readdirSync(dir).sort();
 
-  return fileList.map((file) => {
-    const content = fs.readFileSync(`${path}/${file}`, 'utf8');
+  const sections = fileList.map((file) => {
+    const content = fs.readFileSync(`${dir}/${file}`, 'utf8');
 
     return content
-      .replace(/<style.*>[\w\W]{1,}(.*?)[\w\W]{1,}<\/style>/gim, '')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
       .replace(/(^[\n]*|[\n]*$)/g, '');
   });
+
+  return sections.join('\n\n---\n\n') + '\n';
 }
 
-const files = getFiles(markdownPath);
+const generated = buildReadme(markdownPath);
 
-fs.writeFileSync('./README.md', files.join('\n\n---\n\n') + '\n');
+if (process.argv.includes('--check')) {
+  const current = fs.existsSync(readmePath)
+    ? fs.readFileSync(readmePath, 'utf8')
+    : '';
+
+  if (current !== generated) {
+    console.error(
+      'README.md is out of date. Run `pnpm run build-readme` to regenerate it.'
+    );
+    process.exit(1);
+  }
+} else {
+  fs.writeFileSync(readmePath, generated);
+}
