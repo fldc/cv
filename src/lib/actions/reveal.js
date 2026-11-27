@@ -1,11 +1,21 @@
 export function reveal(node) {
+  let timeoutId = null;
+
+  const clearTimer = () => {
+    if (timeoutId !== null) {
+      clearTimeout(timeoutId);
+      timeoutId = null;
+    }
+  };
+
   const observer = new IntersectionObserver(
-    (entries, observer) => {
+    (entries, currentObserver) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('show');
 
-          observer.unobserve(entry.target);
+          currentObserver.unobserve(entry.target);
+          clearTimer();
         }
       });
     },
@@ -16,8 +26,9 @@ export function reveal(node) {
 
   observer.observe(node);
 
-  setTimeout(() => {
-    if (node.offsetTop < window.scrollY) {
+  timeoutId = setTimeout(() => {
+    timeoutId = null;
+    if (node.getBoundingClientRect().top < 0) {
       node.classList.add('show', 'show-no-animation');
       observer.disconnect();
     }
@@ -25,6 +36,7 @@ export function reveal(node) {
 
   return {
     destroy() {
+      clearTimer();
       observer.disconnect();
     },
   };

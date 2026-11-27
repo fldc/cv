@@ -2,7 +2,16 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Intro } from '../src/lib/utils/intro.js';
 
-function setup(t, { reducedMotion = false, canvasAvailable = true } = {}) {
+function setup(
+  t,
+  {
+    reducedMotion = false,
+    canvasAvailable = true,
+    hasHeading = true,
+    hasSiblings = true,
+    fontsReady,
+  } = {}
+) {
   const frames = new Map();
   const classes = new Set();
   const listeners = new Set();
@@ -10,8 +19,13 @@ function setup(t, { reducedMotion = false, canvasAvailable = true } = {}) {
   let visibilityCallback;
   let disconnected = false;
   let draws = 0;
-  const before = { textContent: 'Hello! My name is', style: {} };
-  const after = { textContent: "and I'm a systems developer.", style: {} };
+  let measuredWidth = 12;
+  const before = hasSiblings
+    ? { textContent: 'Hello! My name is', style: {} }
+    : null;
+  const after = hasSiblings
+    ? { textContent: "and I'm a systems developer.", style: {} }
+    : null;
   const canvas = {
     attributes: {},
     removed: false,
@@ -30,10 +44,9 @@ function setup(t, { reducedMotion = false, canvasAvailable = true } = {}) {
     clearRect() {
       draws++;
     },
-    fillRect() {},
     fillText() {},
     measureText() {
-      return { width: 12 };
+      return { width: measuredWidth };
     },
   };
   const heading = {
@@ -55,7 +68,7 @@ function setup(t, { reducedMotion = false, canvasAvailable = true } = {}) {
     },
     querySelector(selector) {
       assert.equal(selector, 'h1');
-      return heading;
+      return hasHeading ? heading : null;
     },
   };
   const motion = {
@@ -70,7 +83,10 @@ function setup(t, { reducedMotion = false, canvasAvailable = true } = {}) {
     },
   };
   const globals = {
-    document: { createElement: () => canvas },
+    document: {
+      createElement: () => canvas,
+      ...(fontsReady ? { fonts: { ready: fontsReady } } : {}),
+    },
     window: {
       getComputedStyle: () => ({ getPropertyValue: () => '20px' }),
       matchMedia(query) {
@@ -119,6 +135,9 @@ function setup(t, { reducedMotion = false, canvasAvailable = true } = {}) {
     listeners,
     before,
     after,
+    setMeasuredWidth(width) {
+      measuredWidth = width;
+    },
     get draws() {
       return draws;
     },
@@ -201,4 +220,46 @@ test('unavailable canvas keeps the original readable header', (t) => {
   assert.equal(env.draws, 0);
   assert.equal(env.frames.size, 0);
   assert.equal(env.listeners.size, 0);
+});
+
+test('missing heading or sibling elements do not throw', (t) => {
+  const noHeading = setup(t, { hasHeading: false });
+  assert.ok(!noHeading.classes.has('intro-ready'));
+  assert.equal(noHeading.draws, 0);
+
+  const noSiblings = setup(t, { hasSiblings: false });
+  assert.ok(noSiblings.classes.has('intro-ready'));
+  assert.equal(noSiblings.draws, 1);
+  noSiblings.intro.destroy();
+  assert.ok(!noSiblings.classes.has('intro-ready'));
+});
+
+test('re-measures and redraws when web fonts finish loading unless destroyed', async (t) => {
+  let resolveFonts;
+  const fontsReady = new Promise((resolve) => {
+    resolveFonts = resolve;
+  });
+  const env = setup(t, { reducedMotion: true, fontsReady });
+  const initialWidth = env.canvas.width;
+  assert.equal(env.draws, 1);
+
+  env.setMeasuredWidth(16);
+  resolveFonts();
+  await fontsReady;
+
+  assert.equal(env.draws, 2);
+  assert.ok(env.canvas.width > initialWidth);
+
+  let resolveDestroyedFonts;
+  const destroyedFontsReady = new Promise((resolve) => {
+    resolveDestroyedFonts = resolve;
+  });
+  const destroyedEnv = setup(t, {
+    reducedMotion: true,
+    fontsReady: destroyedFontsReady,
+  });
+  destroyedEnv.intro.destroy();
+  resolveDestroyedFonts();
+  await destroyedFontsReady;
+  assert.equal(destroyedEnv.draws, 1);
 });
