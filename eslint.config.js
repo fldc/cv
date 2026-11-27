@@ -33,7 +33,6 @@ export default [
   {
     files: ['**/*.md'],
     rules: {
-      'markdown/heading-increment': 'off',
       'no-irregular-whitespace': 'off',
     },
   },

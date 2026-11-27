@@ -35,6 +35,7 @@
     }
 
     @media screen and (orientation: portrait) {
+      height: auto;
       min-height: 60vh;
       padding: 0;
     }
@@ -57,7 +58,6 @@
     border: 0;
   }
 
-  :global(header.intro-ready h3),
   :global(header.intro-ready p) {
     background-clip: text;
     -webkit-background-clip: text;

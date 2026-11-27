@@ -2,7 +2,7 @@
 
 ### System Developer (.NET)
 
-#### TUC Yrkeshögskola, Aug 2026 - present
+#### TUC Yrkeshögskola, Aug 2026 – Present
 
 > Vocational higher education in system development with a focus on .NET.
 
@@ -12,7 +12,7 @@ System development with C#, object-oriented programming, databases and web devel
 
 ### System Developer (C/C++), Embedded Systems
 
-#### Chas Academy, 2024 - 2026
+#### Chas Academy, 2024 – 2026
 
 > System Developer with a focus on C/C++, hardware and embedded systems.
 
@@ -22,7 +22,7 @@ Learned the principles of system development, focusing on C/C++ programming, har
 
 ### Adult Education
 
-#### Mjölby Vuxenutbildning, Aug 2022 - Jun 2023
+#### Mjölby Vuxenutbildning, Aug 2022 – Jun 2023
 
 > Adult education program.
 
@@ -30,16 +30,16 @@ Adult education program focusing on various subjects, including mathematics, Swe
 
 ### CNC Technician
 
-#### Yrkesakademien, 2010 - 2012
+#### Yrkesakademien, 2010 – 2012
 
 > CNC programming and operation of CNC machines, including lathes and milling machines.
 
-Learning the principles of CNC programming and operation of CNC machines, including lathes and milling machines, and understanding the intricacies of tool selection and machining processes.
+Learned the principles of CNC programming and operation of CNC machines, including lathes and milling machines, and understanding the intricacies of tool selection and machining processes.
 
 > _#CNC_ _#CAD_ _#CAM_ _#Milling_ _#Turning_
 
 ### Upper secondary school
 
-#### Information & kommunikationsteknik, 2000 - 2003
+#### Information & kommunikationsteknik, 2000 – 2003
 
 > Computer science, business economics, marketing, and entrepreneurship.

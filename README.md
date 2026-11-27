@@ -1,8 +1,8 @@
-### Hello! My name is
+Hello! My name is
 
 # Fredrik Storm
 
-and I'm an systems developer.
+and I'm a systems developer.
 
 ---
 
@@ -25,7 +25,7 @@ Geek and father in love with coding.
 
 ## Experience
 
-- ##### May 2026 – Present
+- <time>May 2026 – Present</time>
 
   ### Mjölby kommun (Mjölby, Sweden)
 
@@ -36,7 +36,7 @@ Geek and father in love with coding.
 
   > _LSS_ _LifeCare_ _Medication handling_ _Documentation_
 
-- ##### October 2025 – June 2026
+- <time>October 2025 – June 2026</time>
 
   ### Elivra AB (Linköping, Sweden)
 
@@ -49,7 +49,7 @@ Geek and father in love with coding.
 
   > _Python_ _C_ _Docker_ _CI/CD_ _Telecommunications_ _Cloud_
 
-- ##### 2016 – 2017
+- <time>2016 – 2017</time>
 
   ### Lecora AB (Vadstena, Sweden)
 
@@ -58,7 +58,7 @@ Geek and father in love with coding.
   **Lecora AB** is a company in Vadstena, Sweden that produces and packages food products.
   - Assembling, preparing, and packaging ready-made food products for retail and catering markets.
 
-- ##### November 2012 – Oktober 2015
+- <time>November 2012 – October 2015</time>
 
   ### Tronity Inc. (Remote)
 
@@ -70,7 +70,7 @@ Geek and father in love with coding.
 
   > _Java_ _Android_ _Gradle_ _Git_
 
-- ##### May 2005 – July 2009
+- <time>May 2005 – July 2009</time>
 
   ### Dometic (Motala, Sweden)
 
@@ -79,7 +79,7 @@ Geek and father in love with coding.
   **Dometic** was a company based in Sweden, specializing in **refrigeration systems** for the **marine** and **automotive** industries.
   - Assembled and tested **refrigeration systems**.
 
-- ##### 1998 - 2000
+- <time>1998 – 2000</time>
 
   ### Wasadata Systems AB (Vadstena, Sweden)
 
@@ -89,7 +89,7 @@ Geek and father in love with coding.
 
   > _Linux_ _Apache_ _MySQL_ _PHP_ _Bash_ _Python_ _DNS_ _Postfix_ _Firewalls_ _Networking_ _Security_
 
-- ##### October 24th, 1982
+- <time>October 24th, 1982</time>
 
   ### Born
 
@@ -99,37 +99,37 @@ Geek and father in love with coding.
 
 ### Technologies and Methodologies
 
-- **Linux** operating system and its internals,
-- Unix-like operating systems (**macOS**, **FreeBSD**, **OpenBSD**),
-- **RTOS** (Real-Time Operating Systems),
-- Virtualization and containerization technologies (**Docker**),
-- Version Control Systems (**Git**, GitHub, GitLab),
-- **Agile** methodologies (Scrum, Kanban),
-- **CI/CD** (Continuous Integration and Continuous Deployment),
+- **Linux** operating system and its internals
+- Unix-like operating systems (**macOS**, **FreeBSD**, **OpenBSD**)
+- **RTOS** (Real-Time Operating Systems)
+- Virtualization and containerization technologies (**Docker**)
+- Version Control Systems (**Git**, GitHub, GitLab)
+- **Agile** methodologies (Scrum, Kanban)
+- **CI/CD** (Continuous Integration and Continuous Deployment)
 - **Android** development
-- **Embedded Systems** development,
-- **IoT** (Internet of Things) technologies,
-- **AI** (Artificial Intelligence) and **Machine Learning** basics,
+- **Embedded Systems** development
+- **IoT** (Internet of Things) technologies
+- **AI** (Artificial Intelligence) and **Machine Learning** basics
 - **3D printing** technologies and workflows
 
 ### Programming Languages
 
-- **C/C++** programming languages,
-- **Python** programming language,
-- **Rust** programming language,
-- **SQL** databases (MySQL, PostgreSQL, SQLite),
-- **CNC** programming and operation of CNC machines,
+- **C/C++** programming languages
+- **Python** programming language
+- **Rust** programming language
+- **SQL** databases (MySQL, PostgreSQL, SQLite)
+- **CNC** programming and operation of CNC machines
 
 ### Additional skills
 
-- **reliable** and **focused**,
-- **fast learner** and always willing to **learn more**,
-- can **exit vim** in at least 8 different ways ;).
+- **reliable** and **focused**
+- **fast learner** and always willing to **learn more**
+- can **exit vim** in at least 8 different ways ;)
 
 ### Languages
 
-- Swedish (native),
-- English (fluent),
+- Swedish (native)
+- English (fluent)
 
 ---
 
@@ -137,7 +137,7 @@ Geek and father in love with coding.
 
 ### System Developer (.NET)
 
-#### TUC Yrkeshögskola, Aug 2026 - present
+#### TUC Yrkeshögskola, Aug 2026 – Present
 
 > Vocational higher education in system development with a focus on .NET.
 
@@ -147,7 +147,7 @@ System development with C#, object-oriented programming, databases and web devel
 
 ### System Developer (C/C++), Embedded Systems
 
-#### Chas Academy, 2024 - 2026
+#### Chas Academy, 2024 – 2026
 
 > System Developer with a focus on C/C++, hardware and embedded systems.
 
@@ -157,7 +157,7 @@ Learned the principles of system development, focusing on C/C++ programming, har
 
 ### Adult Education
 
-#### Mjölby Vuxenutbildning, Aug 2022 - Jun 2023
+#### Mjölby Vuxenutbildning, Aug 2022 – Jun 2023
 
 > Adult education program.
 
@@ -165,17 +165,17 @@ Adult education program focusing on various subjects, including mathematics, Swe
 
 ### CNC Technician
 
-#### Yrkesakademien, 2010 - 2012
+#### Yrkesakademien, 2010 – 2012
 
 > CNC programming and operation of CNC machines, including lathes and milling machines.
 
-Learning the principles of CNC programming and operation of CNC machines, including lathes and milling machines, and understanding the intricacies of tool selection and machining processes.
+Learned the principles of CNC programming and operation of CNC machines, including lathes and milling machines, and understanding the intricacies of tool selection and machining processes.
 
 > _#CNC_ _#CAD_ _#CAM_ _#Milling_ _#Turning_
 
 ### Upper secondary school
 
-#### Information & kommunikationsteknik, 2000 - 2003
+#### Information & kommunikationsteknik, 2000 – 2003
 
 > Computer science, business economics, marketing, and entrepreneurship.
 
