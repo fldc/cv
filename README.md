@@ -198,7 +198,3 @@ I'm intermittently gaming, but I love to play games.
 ### Electronics
 
 One always needs to build something new.
-
----
-
-Built with **Svelte**.

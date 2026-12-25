@@ -7,7 +7,6 @@
   import Skills from '../lib/content/03-skills.md';
   import Education from '../lib/content/04-education.md';
   import Hobby from '../lib/content/05-hobby.md';
-  import Footer from '../lib/content/06-footer.md';
 
   const sections = [
     { id: 'hello', component: Hello },
@@ -37,26 +36,12 @@
   />
 </main>
 
-<footer id="footer">
-  <Footer />
-</footer>
-
 <style lang="scss">
-  @use 'sass:color';
-  @use '../lib/styles/theme';
-
   #me {
     display: block;
     height: auto;
     margin: 0 auto;
     max-width: 300px;
     width: 100%;
-  }
-
-  #footer {
-    background-color: color.adjust(theme.$background-color, $lightness: -2%);
-    font-size: 0.875em;
-    padding-block: 3em;
-    text-align: center;
   }
 </style>
