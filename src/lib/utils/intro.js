@@ -1,19 +1,46 @@
 import { PageHeaderAscii } from './ascii.js';
 
+const COLORS = Array.from(
+  { length: 30 },
+  (_, index) => `hsl(${index * 12}, 100%, 50%)`
+);
+
+const SHAPE_LINES = PageHeaderAscii.split('\n');
+const SHAPE_WIDTH = Math.max(...SHAPE_LINES.map((line) => line.length));
+const SHAPE_HEIGHT = SHAPE_LINES.length;
+const CELLS = [];
+
+for (let y = 0; y < SHAPE_HEIGHT; y++) {
+  const line = SHAPE_LINES[y];
+  for (let x = 0; x < line.length; x++) {
+    const char = line[x];
+    if (char !== ' ') {
+      CELLS.push({ char, x, y, diag: x + y });
+    }
+  }
+}
+
+CELLS.sort((a, b) => a.diag - b.diag || a.y - b.y);
+
 export class Intro {
   #animationRef = null;
   #container;
   #before;
+  #beforeLength = 0;
+  #lastBeforeGradient = '';
   #after;
+  #afterLength = 0;
+  #lastAfterGradient = '';
   #motion;
   #visible = false;
   #destroyed = false;
-  #cellWidth;
-  #cellHeight;
+  #cellWidth = 0;
+  #cellHeight = 0;
+  #drawX = new Int16Array(CELLS.length);
+  #drawY = new Int16Array(CELLS.length);
   #ctx;
   #lastFrame = Date.now();
   #observer;
-  #shape;
 
   constructor(container) {
     this.#container = container;
@@ -47,8 +74,14 @@ export class Intro {
     this.#container?.classList.remove('intro-ready');
     this.#ctx?.canvas.remove();
     if (this.#ctx) {
-      if (this.#before) this.#before.style.backgroundImage = '';
-      if (this.#after) this.#after.style.backgroundImage = '';
+      if (this.#before) {
+        this.#before.style.backgroundImage = '';
+        this.#lastBeforeGradient = '';
+      }
+      if (this.#after) {
+        this.#after.style.backgroundImage = '';
+        this.#lastAfterGradient = '';
+      }
     }
   }
 
@@ -60,44 +93,52 @@ export class Intro {
   }
 
   #draw() {
-    this.#ctx.clearRect(0, 0, this.#ctx.canvas.width, this.#ctx.canvas.height);
+    const ctx = this.#ctx;
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 
-    this.#shape.forEach((line, y) => {
-      line.split('').forEach((char, x) => {
-        if (char !== ' ') {
-          const drawX = x * this.#cellWidth;
-          const drawY = (y + 1) * this.#cellHeight;
+    const offset = this.#lastFrame / 50;
+    let lastColorIndex = -1;
 
-          this.#ctx.fillStyle = this.#getColor(x, y);
-          this.#ctx.fillText(char, drawX, drawY);
-        }
-      });
-    });
+    for (let i = 0; i < CELLS.length; i++) {
+      const cell = CELLS[i];
+      const colorIndex = Math.floor(((offset + cell.diag) % 360) / 12);
+
+      if (colorIndex !== lastColorIndex) {
+        lastColorIndex = colorIndex;
+        ctx.fillStyle = COLORS[colorIndex];
+      }
+
+      ctx.fillText(cell.char, this.#drawX[i], this.#drawY[i]);
+    }
 
     if (this.#before) {
-      this.#before.style.backgroundImage = this.#getGradient(
-        0,
-        this.#before.textContent.trim().length
-      );
+      const gradient = this.#getGradient(offset, 0, this.#beforeLength);
+      if (gradient !== this.#lastBeforeGradient) {
+        this.#lastBeforeGradient = gradient;
+        this.#before.style.backgroundImage = gradient;
+      }
     }
     if (this.#after) {
-      this.#after.style.backgroundImage = this.#getGradient(
-        this.#shape.length,
-        this.#after.textContent.trim().length
+      const gradient = this.#getGradient(
+        offset,
+        SHAPE_HEIGHT,
+        this.#afterLength
       );
+      if (gradient !== this.#lastAfterGradient) {
+        this.#lastAfterGradient = gradient;
+        this.#after.style.backgroundImage = gradient;
+      }
     }
   }
 
-  #getColor(x, y) {
-    const h = Math.floor(((this.#lastFrame / 50 + x + y) % 360) / 12) * 12;
-
-    return `hsl(${h}, 100%, 50%)`;
+  #getColor(offset, x, y) {
+    return COLORS[Math.floor(((offset + x + y) % 360) / 12)];
   }
 
-  #getGradient(y, length) {
-    const start = this.#getColor(0, y);
-    const middle = this.#getColor(length / 2, y);
-    const end = this.#getColor(length, y);
+  #getGradient(offset, y, length) {
+    const start = this.#getColor(offset, 0, y);
+    const middle = this.#getColor(offset, length / 2, y);
+    const end = this.#getColor(offset, length, y);
 
     return `linear-gradient(to left, ${end}, ${middle}, ${start})`;
   }
@@ -111,8 +152,7 @@ export class Intro {
         });
       },
       {
-        rootMargin: '100% 0px 100% 0px',
-        threshold: [0.01, 0.99],
+        rootMargin: '0px',
       }
     );
 
@@ -129,15 +169,15 @@ export class Intro {
     }
   };
 
-  #render() {
+  #render = () => {
     const now = Date.now();
     if (now - this.#lastFrame > 60) {
       this.#lastFrame = now;
       this.#draw();
     }
 
-    this.#animationRef = window.requestAnimationFrame(() => this.#render());
-  }
+    this.#animationRef = window.requestAnimationFrame(this.#render);
+  };
 
   #configureCanvas() {
     const parentElement = this.#container;
@@ -169,11 +209,13 @@ export class Intro {
     this.#cellWidth = Math.floor(ctx.measureText('0').width - 0.5);
     this.#cellHeight = Math.floor(this.#cellWidth * 1.4);
 
-    const shapeWidth = Math.max(...this.#shape.map((line) => line.length));
-    const shapeHeight = this.#shape.length;
+    for (let i = 0; i < CELLS.length; i++) {
+      this.#drawX[i] = CELLS[i].x * this.#cellWidth;
+      this.#drawY[i] = (CELLS[i].y + 1) * this.#cellHeight;
+    }
 
-    canvas.width = shapeWidth * this.#cellWidth;
-    canvas.height = shapeHeight * this.#cellHeight;
+    canvas.width = SHAPE_WIDTH * this.#cellWidth;
+    canvas.height = SHAPE_HEIGHT * this.#cellHeight;
 
     // Context loses font settings after resizing canvas
     ctx.font = font;
@@ -185,10 +227,9 @@ export class Intro {
     if (!h1) return null;
 
     this.#before = h1.previousElementSibling;
+    this.#beforeLength = this.#before?.textContent.trim().length ?? 0;
     this.#after = h1.nextElementSibling;
-
-    // Convert title to ascii art
-    this.#shape = PageHeaderAscii.split('\n');
+    this.#afterLength = this.#after?.textContent.trim().length ?? 0;
 
     // Create canvas
     const canvas = document.createElement('canvas');

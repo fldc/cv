@@ -1,18 +1,8 @@
 <script>
-  import { onMount } from 'svelte';
   import Header from '../content/00-header.md';
-  import { Intro } from '#lib/utils/intro.js';
-
-  let header;
-
-  onMount(() => {
-    const intro = new Intro(header);
-
-    return () => intro.destroy();
-  });
 </script>
 
-<header bind:this={header}>
+<header>
   <div class="wrapper">
     <Header />
   </div>

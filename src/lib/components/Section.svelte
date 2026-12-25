@@ -1,11 +1,9 @@
 <script>
-  import { reveal } from '../actions/reveal.js';
-
   let { id, children } = $props();
 </script>
 
 <section {id} class="slide">
-  <div class="wrapper" use:reveal>
+  <div class="wrapper">
     {@render children()}
   </div>
 </section>

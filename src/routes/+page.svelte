@@ -32,6 +32,8 @@
     sizes="300px"
     id="me"
     alt="Fredrik Storm"
+    loading="lazy"
+    decoding="async"
   />
 </main>
 

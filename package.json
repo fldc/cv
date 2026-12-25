@@ -20,6 +20,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@eslint/markdown": "^8.0.3",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/enhanced-img": "^1.0.0",
     "@sveltejs/kit": "^3.1.1",

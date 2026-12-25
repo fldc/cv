@@ -41,6 +41,15 @@ function setup(
   };
   const context = {
     canvas,
+    fillStyleWrites: 0,
+    _fillStyle: '',
+    get fillStyle() {
+      return this._fillStyle;
+    },
+    set fillStyle(value) {
+      this._fillStyle = value;
+      this.fillStyleWrites++;
+    },
     clearRect() {
       draws++;
     },
@@ -131,6 +140,7 @@ function setup(
     frames,
     heading,
     canvas,
+    context,
     classes,
     listeners,
     before,
@@ -262,4 +272,11 @@ test('re-measures and redraws when web fonts finish loading unless destroyed', a
   resolveDestroyedFonts();
   await destroyedFontsReady;
   assert.equal(destroyedEnv.draws, 1);
+});
+
+test('batches canvas fillStyle updates by diagonal hue band', (t) => {
+  const env = setup(t, { reducedMotion: true });
+  assert.equal(env.draws, 1);
+  assert.ok(env.context.fillStyleWrites > 0);
+  assert.ok(env.context.fillStyleWrites <= 10);
 });
